@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>سکوت شیطانی | ورودی ممنوع</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* حس بیگانگی با متن */
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #0a0000 0%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', 'Lucida Console', monospace;
+            overflow: hidden;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        /* نویز استاتیک آنالوگ */
+        .static-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjciIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMTUiLz48L3N2Zz4=');
+            background-repeat: repeat;
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 5;
+            animation: staticShift 0.2s infinite;
+        }
+
+        @keyframes staticShift {
+            0% { background-position: 0 0; opacity: 0.2; }
+            100% { background-position: 10px 15px; opacity: 0.28; }
+        }
+
+        /* حلقه تمرکز شیطانی */
+        .evil-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            padding: 2rem;
+            border: 2px solid #5e1b1b;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 40px rgba(180, 0, 0, 0.5), inset 0 0 20px rgba(100, 0, 0, 0.3);
+            border-radius: 32px;
+            animation: pulseBorder 2.2s infinite ease-in-out;
+            transition: all 0.3s;
+        }
+
+        @keyframes pulseBorder {
+            0% { border-color: #5e1b1b; box-shadow: 0 0 20px rgba(200, 0, 0, 0.3); }
+            50% { border-color: #b3002d; box-shadow: 0 0 55px rgba(200, 0, 50, 0.8); }
+            100% { border-color: #5e1b1b; box-shadow: 0 0 20px rgba(200, 0, 0, 0.3); }
+        }
+
+        .pentagram {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 8px rgb(180, 0, 0));
+            animation: spinReverse 8s infinite linear;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            letter-spacing: 10px;
+        }
+
+        @keyframes spinReverse {
+            0% { transform: rotate(0deg); text-shadow: 0 0 2px red; }
+            50% { transform: rotate(180deg); text-shadow: 0 0 20px darkred; }
+            100% { transform: rotate(360deg); text-shadow: 0 0 2px red; }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #bc0f2e;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            word-break: keep-all;
+            margin: 0.2rem 0;
+            text-shadow: 3px 3px 0px #2c0000, 0 0 12px #ff0000;
+            font-family: 'Courier New', monospace;
+        }
+
+        .sub {
+            color: #9c6a6a;
+            font-size: 1rem;
+            border-top: 1px dashed #6a1a1a;
+            border-bottom: 1px dashed #6a1a1a;
+            display: inline-block;
+            padding: 10px 18px;
+            margin-top: 15px;
+            letter-spacing: 2px;
+            background: #0a0202b3;
+        }
+
+        .timer-area {
+            margin: 30px 0 20px;
+        }
+
+        .countdown {
+            font-size: 3rem;
+            font-weight: bold;
+            background: black;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 18px;
+            color: #d84141;
+            font-family: monospace;
+            letter-spacing: 5px;
+            border: 1px solid #7a2e2e;
+            box-shadow: inset 0 0 20px #1a0000, 0 0 10px red;
+            backdrop-filter: blur(4px);
+        }
+
+        .evil-text {
+            font-size: 1rem;
+            color: #cc9f8f;
+            background: #000000aa;
+            padding: 12px;
+            border-radius: 42px;
+            margin: 20px 0;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .invocation {
+            font-size: 1rem;
+            color: #b15454;
+            cursor: pointer;
+            background: #1f0f0f;
+            border: none;
+            padding: 10px 24px;
+            margin-top: 10px;
+            border-radius: 40px;
+            font-family: monospace;
+            font-weight: bold;
+            transition: 0.2s;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 6px darkred;
+        }
+
+        .invocation:hover {
+            background: #3a1515;
+            color: white;
+            text-shadow: 0 0 5px red;
+            box-shadow: 0 0 20px red;
+            transform: scale(0.98);
+        }
+
+        /* عناصر شناور شیطانی */
+        .floating-eyes {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            font-size: 28px;
+            opacity: 0.6;
+            filter: blur(0.5px);
+            animation: blinkEye 4s infinite;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes blinkEye {
+            0%, 100% { opacity: 0.6; text-shadow: 0 0 0px darkred; }
+            50% { opacity: 1; text-shadow: 0 0 14px red; filter: blur(0);}
+        }
+
+        .left-claw {
+            position: fixed;
+            bottom: 10px;
+            left: 15px;
+            font-size: 45px;
+            opacity: 0.5;
+            transform: rotate(-15deg);
+            filter: drop-shadow(0 0 4px maroon);
+            pointer-events: none;
+        }
+
+        .cracked {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* صدای خیالی ؟ */
+        .warning-sign {
+            font-size: 0.7rem;
+            color: #631515;
+            margin-top: 20px;
+        }
+
+        /* جهنمی شدن با موس */
+        body:hover .evil-container {
+            box-shadow: 0 0 70px #b00040;
+        }
+
+        a, button {
+            cursor: pointer;
+        }
+
+        /* لرزش تصادفی */
+        @keyframes shaky {
+            0% { transform: translate(0px, 0px); }
+            25% { transform: translate(1px, -1px); }
+            50% { transform: translate(-1px, 1px); }
+            75% { transform: translate(1px, 1px); }
+            100% { transform: translate(0, 0); }
+        }
+        .evil-container {
+            animation: pulseBorder 2.2s infinite, shaky 0.08s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="static-overlay"></div>
+<div class="cracked"></div>
+<div class="floating-eyes">👁️‍🗨️ ◉ 〰️ ◉ 👁️‍🗨️</div>
+<div class="left-claw">🜏 🜍 🜂</div>
+
+<div class="evil-container">
+    <div class="pentagram">⛧ ✦ ⛧</div>
+    <h1>NECRO•DOMAIN</h1>
+    <div class="sub">◈ ورودی به سوی سکوت اعظم ◈</div>
+
+    <div class="timer-area">
+        <div style="font-size: 0.8rem; color:#aa5e5e; margin-bottom: 5px;">◇ زمان تا نفرین نهایی ◇</div>
+        <div class="countdown" id="countdownTimer">00:00:00</div>
+    </div>
+
+    <div class="evil-text">
+        " هر لحظه که به این خطوط خیره می‌شوی، پرده‌ای از واقعیت کنار می‌رود...  
+        <span style="color:#d63e3e;">صدای سکوت</span> درون جمجمه‌ات طنین می‌اندازد.  
+        احساس می‌کنی چیزی پشت سرت نفس می‌کشد؟ "
+    </div>
+
+    <button class="invocation" id="evilButton">▣ احضار کلمات محو ▣</button>
+    <div class="warning-sign">⚠️ کلیک ممنوع نیست... اما عواقب دارد ⚠️</div>
+</div>
+
+<script>
+    // تایمر معکوس تاریک : تا نیمه‌شب (یا یک ساعت شوم)
+    // تنظیم زمان هدف : 24 ساعت بعد از لود صفحه ولی با یک شمارش معکوس ترسناک که به یک ساعت خاص اشاره دارد : 
+    // برای حس ترسناک: شمارش تا "نیمه شب شیطانی" = 23:59:59 امشب بر اساس ساعت محلی
+    function getNextMidnight() {
+        let now = new Date();
+        let midnight = new Date(now);
+        midnight.setHours(23, 59, 59, 999);
+        if (now.getHours() >= 23 && now.getMinutes() > 55) {
+            // اگه نزدیک نیمه‌شب باشه، فردا رو نشون بده برای حس طولانی‌تر وحشت
+            midnight.setDate(midnight.getDate() + 1);
+            midnight.setHours(23, 59, 59, 999);
+        }
+        return midnight;
+    }
+
+    let targetDate = getNextMidnight();
+    
+    function updateCountdown() {
+        let now = new Date().getTime();
+        let distance = targetDate.getTime() - now;
+        
+        if (distance < 0) {
+            // اگر گذشت، دوباره تنظیم کن به فردا شب نیمه‌شب + یک راز سیاه
+            targetDate = getNextMidnight();
+            distance = targetDate.getTime() - now;
+            // راز : هر بار که تایمر ریست می‌شه، یک انیمیشن کوتاه فلش قرمز
+            flashRed();
+        }
+        
+        let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        let countdownEl = document.getElementById("countdownTimer");
+        if(countdownEl) {
+            countdownEl.innerHTML = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // تغییر رنگ در ثانیه‌های فرد : جلوه عصبی
+        if(seconds % 2 === 0) {
+            countdownEl.style.color = "#ff3b3b";
+            countdownEl.style.textShadow = "0 0 8px crimson";
+        } else {
+            countdownEl.style.color = "#a02222";
+            countdownEl.style.textShadow = "0 0 4px #4a0000";
+        }
+        
+        // اگر کمتر از 10 ثانیه مونده باشه، ضربان قلب و هشدار با کنسول مرموز (ترسناک ولی ملایم)
+        if (distance < 10000 && distance > 0) {
+            document.body.style.animation = "shaky 0.12s infinite";
+            let msg = document.querySelector(".evil-text");
+            if(msg && !msg.innerHTML.includes("پرده آخر")) {
+                msg.innerHTML = "⛧ پرده آخر... ⛧ چیزی در راه است. نفس‌های سرد را حس می‌کنی... ⛧";
+            }
+        } else {
+            document.body.style.animation = "none";
+        }
+    }
+    
+    function flashRed() {
+        const container = document.querySelector(".evil-container");
+        if(container) {
+            container.style.transition = "0.1s";
+            container.style.backgroundColor = "rgba(80, 0, 0, 0.95)";
+            setTimeout(() => {
+                container.style.backgroundColor = "rgba(0, 0, 0, 0.75)";
+            }, 200);
+        }
+        // یک افکت صوتی خیالی (هشدار بصری)
+        let staticLayer = document.querySelector(".static-overlay");
+        if(staticLayer) {
+            staticLayer.style.opacity = "0.5";
+            setTimeout(() => staticLayer.style.opacity = "0.22", 250);
+        }
+    }
+    
+    // آپدیت هر ثانیه
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    
+    // --- بخش شیطانی : دکمه احضار کلمات محو ---
+    const evilBtn = document.getElementById("evilButton");
+    const evilTextDiv = document.querySelector(".evil-text");
+    const title = document.querySelector("h1");
+    const pentagramSpan = document.querySelector(".pentagram");
+    
+    let curseLevel = 0; // برای تغییرات وحشتناک تدریجی
+    
+    // آرایه‌ای از جملات عجیب و ترسناک
+    const darkPhrases = [
+        "👁️ «چشمانی در دیوارها جوانه زد...» 👁️",
+        "🕷️ «صدای خش خش زیر پوستت می‌دود.» 🕷️",
+        "⚰️ «آیینه‌ها تو را فراموش کرده‌اند.» ⚰️",
+        "🌑 «نامت در دفتر اهریمنی خط خورد.» 🌑",
+        "🔪 «حس می‌کنی کسی نامت را زمزمه می‌کند... از پشت.» 🔪",
+        "📜 «عهد شیطانی با خون بسته می‌شود. مهر شد.» 📜",
+        "🌀 «واقعیت در حال لایه‌برداری است... لایه بعدی پوست توست.» 🌀",
+        "💀 «نفس‌های سرد روی گردنت... برنمی‌گردی؟» 💀"
+    ];
+    
+    function playSilentWhisper() {
+        // ایجاد افکت لرزش موقتی روی کل صفحه (احساس ناخوشایند)
+        document.body.style.animation = "shaky 0.08s infinite";
+        setTimeout(() => {
+            if(parseInt(document.body.style.animationDuration) < 5) {
+                document.body.style.animation = "";
+            }
+        }, 800);
+        
+        // تغییر تصادفی رنگ متن در حین افکت
+        const allText = document.querySelectorAll('.evil-container *');
+        allText.forEach(el => {
+            if(el.style) {
+                let oldColor = el.style.color;
+                el.style.color = `hsl(${Math.floor(Math.random() * 10)}, 80%, 55%)`;
+                setTimeout(() => {
+                    if(el.style) el.style.color = '';
+                }, 400);
+            }
+        });
+        
+        // فلش سفید کوتاه + گرد و خاک سرخ
+        let f = document.createElement('div');
+        f.style.position = 'fixed';
+        f.style.top = '0';
+        f.style.left = '0';
+        f.style.width = '100%';
+        f.style.height = '100%';
+        f.style.backgroundColor = 'rgba(80, 0, 0, 0.3)';
+        f.style.pointerEvents = 'none';
+        f.style.zIndex = '999';
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 250);
+    }
+    
+    evilBtn.addEventListener("click", () => {
+        curseLevel++;
+        // انتخاب جمله تصادفی
+        let randomIdx = Math.floor(Math.random() * darkPhrases.length);
+        let newMessage = darkPhrases[randomIdx];
+        
+        // نمایش پیام جدید
+        if(evilTextDiv) {
+            evilTextDiv.innerHTML = `⛧ ${newMessage} ⛧<br><span style="font-size:0.7rem;">( لعنت ${curseLevel} بار زمزمه شد... )</span>`;
+            // اضافه کردن افکت محو و ظاهر شدن شیطانی
+            evilTextDiv.style.opacity = "0.3";
+            evilTextDiv.style.transition = "0.2s";
+            setTimeout(() => evilTextDiv.style.opacity = "1", 80);
+        }
+        
+        // تغییر اسم وب سایت موقت
+        if(title) {
+            let originalTitle = title.innerText;
+            title.innerText = "✹ لعنت اعظم ✹";
+            setTimeout(() => title.innerText = originalTitle, 1800);
+        }
+        
+        // حرکت پنتاگرام
+        if(pentagramSpan) {
+            pentagramSpan.style.animation = "none";
+            pentagramSpan.style.transform = "scale(1.3)";
+            setTimeout(() => {
+                pentagramSpan.style.animation = "spinReverse 8s infinite linear";
+                pentagramSpan.style.transform = "scale(1)";
+            }, 300);
+        }
+        
+        playSilentWhisper();
+        
+        // اگر سه بار کلیک کرد، یک افکت اضافی: تغییر پس‌زمینه به تصویر موقت شیطانی تر
+        if(curseLevel === 3) {
+            document.body.style.background = "radial-gradient(circle at 30% 20%, #2f0000, #000000)";
+            let extraMsg = document.createElement('div');
+            extraMsg.innerText = "✺ درهای سکوت گشوده شد ✺";
+            extraMsg.style.position = "fixed";
+            extraMsg.style.bottom = "40%";
+            extraMsg.style.left = "20%";
+            extraMsg.style.color = "red";
+            extraMsg.style.fontSize = "1.8rem";
+            extraMsg.style.fontWeight = "bold";
+            extraMsg.style.zIndex = "300";
+            extraMsg.style.background = "black";
+            extraMsg.style.padding = "8px 20px";
+            extraMsg.style.border = "2px solid darkred";
+            extraMsg.style.borderRadius = "50px";
+            extraMsg.style.textShadow = "0 0 12px crimson";
+            document.body.appendChild(extraMsg);
+            setTimeout(() => extraMsg.remove(), 2400);
+        }
+        
+        if(curseLevel === 7) {
+            // راز: ایجاد یک متن مخفی در کنسول
+            console.log("%c⛧ شما مرز وحشت را لمس کردید... چیزی در پس زمینه آینه منتظر است ⛧", "color: #cc0000; font-size: 16px; font-family: monospace;");
+            const weirdDiv = document.querySelector(".floating-eyes");
+            if(weirdDiv) weirdDiv.style.fontSize = "48px";
+            setTimeout(() => {if(weirdDiv) weirdDiv.style.fontSize = "28px";}, 2000);
+        }
+        
+        // تغییر موقتی شمارنده به یک عدد تصادفی و بازگشت (توهم)
+        const timerDiv = document.getElementById("countdownTimer");
+        if(timerDiv && curseLevel % 2 === 0) {
+            let fakeTime = "💀:💀:💀";
+            let originalHtml = timerDiv.innerHTML;
+            timerDiv.innerHTML = fakeTime;
+            setTimeout(() => {
+                if(timerDiv) timerDiv.innerHTML = originalHtml;
+            }, 700);
+        }
+    });
+    
+    // حرکت موس باعث زمزمه خفیف (تغییر متن دکمه)
+    document.body.addEventListener("mousemove", (e) => {
+        let btn = document.getElementById("evilButton");
+        if(btn && Math.random() < 0.03) {
+            let originalBtnText = btn.innerText;
+            btn.innerText = "◉ مرا لمس نکن ◉";
+            setTimeout(() => {
+                if(btn) btn.innerText = originalBtnText;
+            }, 400);
+        }
+        // ایجاد یک افکت نوری کوچک روی متن تایمر
+        let timerSpan = document.querySelector(".countdown");
+        if(timerSpan && (e.clientX % 77 === 0)) {
+            timerSpan.style.transform = "skewX(2deg)";
+            setTimeout(() => timerSpan.style.transform = "", 150);
+        }
+    });
+    
+    // لود شدن صفحه یک پیغام مرموز در کنسول بده
+    console.log("%c✦ تو قدم به قلمرو سکوت نهادی... دیگر نمی‌توانی به عقب برگردی ✦", "color: #7a2e2e; font-size: 14px;");
+    
+    // جلوگیری از راست کلیک ساده برای حس ممنوعیت
+    document.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        let warning = document.querySelector(".warning-sign");
+        if(warning) {
+            warning.style.color = "#ff6a6a";
+            warning.innerText = "⚠️ دسترسی ممنوع! قدرت تاریک مانع می‌شود. ⚠️";
+            setTimeout(() => {
+                if(warning) warning.innerText = "⚠️ کلیک ممنوع نیست... اما عواقب دارد ⚠️";
+                if(warning) warning.style.color = "#631515";
+            }, 1000);
+        }
+        return false;
+    });
+    
+    // تغییر عنوان تب به صورت چرخه ای ترسناک
+    let originalTitle = document.title;
+    let darkTitleInterval = setInterval(() => {
+        if(document.hasFocus()) {
+            let r = Math.random();
+            if(r > 0.7) {
+                document.title = "⛧ شیطان نظاره می‌کند ⛧";
+            } else {
+                document.title = originalTitle;
+            }
+        } else {
+            document.title = "❗ به صفحه بازگرد... ❗";
+        }
+        setTimeout(() => {
+            if(document.title !== originalTitle) document.title = originalTitle;
+        }, 1500);
+    }, 3000);
+    
+    // پاک کردن اینتروال در صورت لزوم (اختیاری ولی نگه میداریم برای حس سرزندگی)
+    window.addEventListener("beforeunload", () => {
+        clearInterval(darkTitleInterval);
+    });
+    
+    // افکت اضافی با کلیک روی هرجای صفحه (فقط یک بار در چند ثانیه)
+    let lastBodyClick = 0;
+    document.body.addEventListener("click", (e) => {
+        if(e.target === evilBtn) return;
+        let nowTime = Date.now();
+        if(nowTime - lastBodyClick > 4000) {
+            lastBodyClick = nowTime;
+            let randMsg = ["هیچکس نجاتت نمی‌دهد...", "سایه‌ها در حال ضخیم شدنند", "نفس نکش...", "آنها صدایت را می‌شنوند"];
+            let idx2 = Math.floor(Math.random() * randMsg.length);
+            let toast = document.createElement("div");
+            toast.innerText = randMsg[idx2];
+            toast.style.position = "fixed";
+            toast.style.bottom = "25%";
+            toast.style.right = "10px";
+            toast.style.backgroundColor = "black";
+            toast.style.borderLeft = "5px solid maroon";
+            toast.style
